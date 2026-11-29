@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICON PUCLIC SCHOOL | Management</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e7ebf2;--primary:#5546d7;--soft:#efedff;--green:#16865b;--red:#c43c4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,system-ui,Segoe UI,Arial;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--primary);color:white;font-weight:650}button.secondary{background:#eef0f6;color:#273149}button.danger{background:#fff0f1;color:var(--red)}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{background:white;padding:32px;border-radius:18px;width:min(420px,100%);box-shadow:0 12px 40px #26324a12}.loginbox h1{margin:0 0 5px}.muted{color:var(--muted)}label{display:block;font-size:12px;font-weight:700;color:#58647a;margin:12px 0 6px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid var(--line);padding:22px 15px}.brand{font-weight:850;font-size:17px;line-height:1.3;padding:0 10px 22px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:5px}.nav button{width:100%;text-align:left;margin:3px 0;background:transparent;color:#536078}.nav button.active,.nav button:hover{background:var(--soft);color:var(--primary)}.main{min-width:0}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:12px}.content{padding:26px;max-width:1400px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.head h2{margin:0;font-size:23px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #1c2c4505}.stat{font-size:26px;font-weight:800;margin-top:8px}.statlabel{color:var(--muted);font-size:12px}.panel{margin-top:18px}.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:150px}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:#68758a;background:#fafbfe;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}.pill{padding:4px 8px;border-radius:20px;background:#eaf8f1;color:var(--green);font-size:11px;font-weight:700}.modal{position:fixed;inset:0;background:#11182770;display:grid;place-items:center;padding:16px;z-index:5}.modalbox{background:white;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.receipt{width:100%;max-width:700px;margin:0 auto;padding:24px;background:white;border:1px solid #ddd;color:#111}.receipt h2{text-align:center;margin:0}.receipt .center{text-align:center}.receipt table{margin-top:15px}.receipt th,.receipt td{border:1px solid #ddd}.total{text-align:right;font-size:20px;font-weight:800;margin-top:15px}.notice{background:#fff8e8;border:1px solid #f2dfae;color:#725a1d;padding:12px;border-radius:10px;margin:14px 0;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding:5px 8px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,1fr)}.top{padding:0 15px}.content{padding:16px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.top{height:auto;padding:12px;flex-wrap:wrap}}
+@media print{body{background:white}.side,.top,.content,.modalhead,.no-print{display:none!important}#receiptModal{position:static;background:white;padding:0;display:block!important}.modalbox{box-shadow:none;border:0;padding:0;width:100%;max-height:none}.receipt{border:0}}
+</style></head>
+<body>
+<div id="login">
+ <div class="loginbox"><div style="color:var(--primary);font-weight:800;letter-spacing:.08em">ICON PUCLIC SCHOOL</div><h1>Admin Login</h1><p class="muted">School Management System</p>
+ <div class="notice" id="setupNotice">First configure Supabase URL and anon key in <b>app.js</b>, then run the SQL setup file.</div>
+ <label>Email</label><input id="email" type="email" placeholder="admin@school.com">
+ <label>Password</label><input id="password" type="password" placeholder="Your admin password">
+ <button style="width:100%;margin-top:18px" onclick="login()">Sign in</button><p id="loginMsg" class="muted"></p>
+ </div>
+</div>
+<div id="app" class="app hidden">
+ <aside class="side"><div class="brand">ICON PUCLIC SCHOOL<small>School Management System</small></div><div class="nav">
+ <button class="active" data-page="dashboard" onclick="page('dashboard',this)">▦ Dashboard</button>
+ <button data-page="students" onclick="page('students',this)">♙ Students</button>
+ <button data-page="payments" onclick="page('payments',this)">₹ Fee & Receipts</button>
+ <button data-page="backup" onclick="page('backup',this)">☁ Backup & Settings</button>
+ </div></aside>
+ <main class="main"><header class="top"><div><b id="pageTitle">Dashboard</b><div class="muted" style="font-size:11px">Shared Branch Database</div></div><div class="actions"><span class="pill">Single Branch</span><button class="secondary" onclick="logout()">Logout</button></div></header>
+ <section class="content" id="view"></section></main>
+</div>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">Add Student</h3><button class="secondary" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div id="receiptModal" class="modal hidden"><div class="modalbox"><div class="actions no-print" style="justify-content:flex-end;margin-bottom:12px"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="closeReceipt()">Close</button></div><div id="receiptContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>
